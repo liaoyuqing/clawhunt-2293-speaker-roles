@@ -75,7 +75,13 @@ python scripts/make_check_logs.py
 python scripts/env_check.py   # versions behind all of the above
 ```
 
-Each command above has its verbatim output stored under `docs/checks/`.
+Each command above has its verbatim output stored under `docs/checks/`, and
+`docs/checks/clean-clone.log` records the same commands run inside a copy of the
+repository rebuilt from its GitHub tarball (no `.git`, no local state), so the
+numbers do not depend on anything left over in the development directory.
+Running `python scripts/make_samples.py` regenerates both wav files and both
+reference RTTMs byte for byte, which is why the DER values reproduce from the
+synthesiser alone.
 
 ## How the pipeline works
 

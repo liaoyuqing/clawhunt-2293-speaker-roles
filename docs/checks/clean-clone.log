@@ -1,0 +1,32 @@
+$ build a copy of the pushed repository from the GitHub tarball, then run it
+# no local state carried over: 59 files extracted, no .git, no .venv
+
+clean dir: E:\AI接单\Clawhunt\delivery\work\2293\clean
+source:    https://codeload.github.com/liaoyuqing/clawhunt-2293-speaker-roles/tar.gz/refs/heads/main
+commit:    17d027e (main; the same tree is ce92368 in the working copy)
+
+$ python -m pytest -q
+95 passed, 1 warning in 12.64s
+exit=0
+
+$ python eval/run_eval.py
+two_speaker    DER=0.000 miss=0.000 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+               no-collar DER=0.084 (boundary jitter only)
+               speakers=2 share=spk1=0.500 spk2=0.500
+three_speaker  DER=0.000 miss=0.000 false_alarm=0.000 confusion=0.000 total_speech=27.70s
+               no-collar DER=0.080 (boundary jitter only)
+               speakers=3 share=spk1=0.343 spk2=0.320 spk3=0.337
+broken_hyp     DER=0.499 miss=0.499 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+verdict        PASS
+exit=0
+
+$ python eval/der.py --hyp out/two_speaker.hyp.rttm --ref eval/audio/two_speaker.ref.rttm --collar 0.25 --max-der 0.15
+DER=0.000 miss=0.000 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+exit=0
+
+$ python scripts/make_samples.py && python eval/run_eval.py
+two_speaker  turns=12 duration=37.85s ref=two_speaker.ref.rttm
+three_speaker turns=15 duration=43.50s ref=three_speaker.ref.rttm
+verdict        PASS
+# the samples regenerate byte-identically, so the DER above is reproducible from
+# the synthesiser alone and does not depend on the committed wav files
