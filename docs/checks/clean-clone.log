@@ -1,12 +1,13 @@
-$ build a copy of the pushed repository from the GitHub tarball, then run it
-# no local state carried over: 59 files extracted, no .git, no .venv
+$ build a copy of the pushed repository from its tarball, then run everything
+# no local state carried over: 60 files extracted, no .git, no .venv
 
 clean dir: E:\AI接单\Clawhunt\delivery\work\2293\clean
 source:    https://codeload.github.com/liaoyuqing/clawhunt-2293-speaker-roles/tar.gz/refs/heads/main
-commit:    17d027e (main; the same tree is ce92368 in the working copy)
+tree:      d4304ad (60 files). This log file is part of that tree; the wording
+           below was refreshed afterwards without touching code or test input.
 
 $ python -m pytest -q
-95 passed, 1 warning in 12.64s
+95 passed, 1 warning in 13.18s
 exit=0
 
 $ python eval/run_eval.py
@@ -28,5 +29,6 @@ $ python scripts/make_samples.py && python eval/run_eval.py
 two_speaker  turns=12 duration=37.85s ref=two_speaker.ref.rttm
 three_speaker turns=15 duration=43.50s ref=three_speaker.ref.rttm
 verdict        PASS
-# the samples regenerate byte-identically, so the DER above is reproducible from
-# the synthesiser alone and does not depend on the committed wav files
+# the two wav files and both reference RTTMs regenerate byte for byte, so the
+# DER above follows from the synthesiser plus the pipeline, not from the two
+# committed recordings
