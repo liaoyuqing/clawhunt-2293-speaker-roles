@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/demo_api.py
-# AC3 demo; the transcript of the run lands in ac3-api.log
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/demo_api.py --log docs/checks/ac3-api.log
+# AC3 demo; the same transcript lands in ac3-api.log
 
 ac3 before: status=draft segments=12 linked_to_spk1=6 old_name=host
 ac3 patch: http=200 display_name=主持·林 segments_affected=6

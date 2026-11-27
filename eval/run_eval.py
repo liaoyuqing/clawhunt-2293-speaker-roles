@@ -95,8 +95,8 @@ def main(argv: list[str] | None = None) -> int:
         print("FAIL control hypothesis did not exceed 0.15")
         ok = False
 
-    (out / "eval-report.json").write_text(json.dumps(report, indent=2),
-                                           encoding="utf-8")
+    with open(out / "eval-report.json", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(report, indent=2) + "\n")
     print("{:<14} {}".format("verdict", "PASS" if ok else "FAIL"))
     return 0 if ok else 1
 

@@ -102,7 +102,8 @@ def main(argv: list[str] | None = None) -> int:
     say("share: %s" % json.dumps(speaker_share(result)))
     if args.log:
         Path(args.log).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.log).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        with open(args.log, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(lines) + "\n")
     return 0
 
 

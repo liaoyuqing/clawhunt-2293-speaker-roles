@@ -33,7 +33,8 @@ def run(cmd: list[str], name: str, note: str = "") -> int:
         body += ["", "--- stderr ---", proc.stderr.rstrip()]
     body += ["", "exit=%d" % proc.returncode]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text("\n".join(body) + "\n", encoding="utf-8")
+    with open(OUT / name, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(body) + "\n")
     print("%-22s exit=%d" % (name, proc.returncode))
     return proc.returncode
 
@@ -59,8 +60,9 @@ def main() -> int:
                       "one speaker dropped from the hypothesis: DER must exceed 0.15"))
     codes.append(run([PY, "scripts/rules_demo.py"], "ac2-rules.log",
                       "AC2: speaker count and shares, the 1.5 s merge boundary, the cap"))
-    codes.append(run([PY, "scripts/demo_api.py"], "ac3-demo.log",
-                      "AC3 demo; the transcript of the run lands in ac3-api.log"))
+    codes.append(run([PY, "scripts/demo_api.py", "--log", "docs/checks/ac3-api.log"],
+                      "ac3-demo.log",
+                      "AC3 demo; the same transcript lands in ac3-api.log"))
     codes.append(run([PY, "-m", "pytest", "-q"], "pytest.log", "the whole suite"))
     codes.append(run([PY, "-m", "alembic", "upgrade", "head"], "migration.log",
                       "the initial revision applied to SQLite"))

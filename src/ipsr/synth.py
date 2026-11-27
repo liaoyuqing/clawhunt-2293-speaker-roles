@@ -149,5 +149,6 @@ def write_sample(path, turns, total: float, uri: str, seed: int = 0):
     path.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(path), audio, SR, subtype="PCM_16")
     ref = path.with_suffix(".ref.rttm")
-    ref.write_text("\n".join(rttm_lines(truth, uri)) + "\n", encoding="utf-8")
+    with open(ref, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(rttm_lines(truth, uri)) + "\n")
     return audio, truth, ref

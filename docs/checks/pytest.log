@@ -9,6 +9,6 @@ tests/test_api.py::test_every_segment_carries_a_speaker_block
     _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-95 passed, 1 warning in 12.77s
+95 passed, 1 warning in 15.08s
 
 exit=0

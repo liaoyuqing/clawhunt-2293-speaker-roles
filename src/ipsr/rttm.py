@@ -50,4 +50,7 @@ def format_rttm(turns: list[Turn]) -> str:
 
 
 def write_rttm(path, turns: list[Turn]) -> None:
-    Path(path).write_text(format_rttm(turns), encoding="utf-8")
+    # newline="\n" keeps the bytes identical on Windows and Linux, so a
+    # regenerated hypothesis can be compared with the committed one.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(format_rttm(turns))
