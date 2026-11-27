@@ -1,0 +1,58 @@
+{
+  "two_speaker": {
+    "speakers": 2,
+    "share": {
+      "spk1": 0.5,
+      "spk2": 0.5
+    },
+    "k": 2,
+    "silhouette": {
+      "2": 0.713,
+      "3": 0.6928,
+      "4": 0.6071
+    },
+    "segments": 12,
+    "der": 0.0,
+    "miss": 0.0,
+    "false_alarm": 0.0,
+    "confusion": 0.0,
+    "mapping": {
+      "A": "spk1",
+      "B": "spk2"
+    },
+    "total_speech": 22.21,
+    "der_no_collar": 0.084
+  },
+  "three_speaker": {
+    "speakers": 3,
+    "share": {
+      "spk1": 0.343,
+      "spk2": 0.32,
+      "spk3": 0.337
+    },
+    "k": 3,
+    "silhouette": {
+      "2": 0.5115,
+      "3": 0.719,
+      "4": 0.7021,
+      "5": 0.6245,
+      "6": 0.5287
+    },
+    "segments": 15,
+    "der": 0.0,
+    "miss": 0.0,
+    "false_alarm": 0.0,
+    "confusion": 0.0,
+    "mapping": {
+      "A": "spk1",
+      "B": "spk3",
+      "C": "spk2"
+    },
+    "total_speech": 27.7,
+    "der_no_collar": 0.0804
+  },
+  "broken_hyp": {
+    "der": 0.4989,
+    "miss": 0.4989
+  }
+}

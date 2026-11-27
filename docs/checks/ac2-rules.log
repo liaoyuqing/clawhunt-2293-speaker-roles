@@ -1,0 +1,14 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/rules_demo.py
+# AC2: speaker count and shares, the 1.5 s merge boundary, the cap
+
+ac2 sample=three_speaker k=3 speakers=3 segments=15
+ac2 share=spk1=0.343 spk2=0.320 spk3=0.337
+ac2 silhouette=2:0.5115 3:0.7190 4:0.7021 5:0.6245 6:0.5287
+ac2 every_share_in_0.10..0.70=1
+ac2 merge_gap_limit=1.5s
+ac2 gap=1.4s merged_segments=1 span=0.00..3.00
+ac2 gap=1.5s merged_segments=2 span=0.00..3.00
+ac2 gap=1.6s merged_segments=2 span=0.00..3.00
+ac2 cap_in=10 identified_out=8 folded=spk1,spk2 labels=spk10,spk3,spk4,spk5,spk6,spk7,spk8,spk9,unknown
+
+exit=0

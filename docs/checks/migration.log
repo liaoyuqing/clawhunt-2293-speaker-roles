@@ -1,0 +1,10 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic upgrade head
+# the initial revision applied to SQLite
+
+
+
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+
+exit=0

@@ -1,0 +1,30 @@
+[project]
+name = "ipsr-speaker-roles"
+version = "0.1.0"
+description = "Offline speaker diarization, role mapping and speaker-rename API over fictional samples"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "soundfile",
+  "librosa",
+  "fastapi",
+  "uvicorn",
+  "sqlalchemy",
+  "pydantic",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

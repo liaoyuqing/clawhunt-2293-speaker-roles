@@ -1,0 +1,14 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe eval/der.py --hyp out/two_speaker.broken.hyp.rttm --ref eval/audio/two_speaker.ref.rttm --collar 0.25
+# one speaker dropped from the hypothesis: DER must exceed 0.15
+
+DER=0.499 miss=0.499 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+
+--- stderr ---
+collar=0.25s mapping=A->spk1
+component   seconds_share
+miss        0.4989
+false_alarm 0.0000
+confusion   0.0000
+sum         0.4989
+
+exit=0

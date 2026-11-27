@@ -1,0 +1,10 @@
+ac3 before: status=draft segments=12 linked_to_spk1=6 old_name=host
+ac3 patch: http=200 display_name=主持·林 segments_affected=6
+ac3 after: segments=12 linked=6 renamed=6 stale=0 new_name=主持·林
+ac3 reader: every linked segment returns the same display_name
+ac3 unknown_speaker: http=404 detail=speaker not found in transcript
+ac3 audience_on_dialogue: http=422 detail=ROLE_NOT_ALLOWED_FOR_SOURCE: audience
+ac3 empty_body: http=422 detail=empty body: provide role and/or display_name
+draft: status=draft review_queue_rows=1 queue_items=1
+roles: spots=[{"label": "spk1", "role": "host", "display_name": "主持·林"}, {"label": "spk2", "role": "guest", "display_name": "嘉宾甲"}]
+share: {"spk1": 0.5, "spk2": 0.5}

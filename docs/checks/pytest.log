@@ -1,0 +1,14 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m pytest -q
+# the whole suite
+
+........................................................................ [ 75%]
+.......................                                                  [100%]
+============================== warnings summary ===============================
+tests/test_api.py::test_every_segment_carries_a_speaker_block
+  D:\ai\ComfyUI-aki-v1.7\python\Lib\site-packages\starlette\testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+95 passed, 1 warning in 12.77s
+
+exit=0

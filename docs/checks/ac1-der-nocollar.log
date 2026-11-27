@@ -1,0 +1,14 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe eval/der.py --hyp out/two_speaker.hyp.rttm --ref eval/audio/two_speaker.ref.rttm --collar 0.0
+# the same hypothesis without the collar
+
+DER=0.084 miss=0.000 false_alarm=0.084 confusion=0.000 total_speech=28.21s
+
+--- stderr ---
+collar=0.00s mapping=A->spk1,B->spk2
+component   seconds_share
+miss        0.0000
+false_alarm 0.0840
+confusion   0.0000
+sum         0.0840
+
+exit=0

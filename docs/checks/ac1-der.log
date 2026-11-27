@@ -1,0 +1,13 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe eval/run_eval.py
+# AC1 + AC2: DER and the speaker count on both samples
+
+two_speaker    DER=0.000 miss=0.000 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+               no-collar DER=0.084 (boundary jitter only)
+               speakers=2 share=spk1=0.500 spk2=0.500
+three_speaker  DER=0.000 miss=0.000 false_alarm=0.000 confusion=0.000 total_speech=27.70s
+               no-collar DER=0.080 (boundary jitter only)
+               speakers=3 share=spk1=0.343 spk2=0.320 spk3=0.337
+broken_hyp     DER=0.499 miss=0.499 false_alarm=0.000 confusion=0.000 total_speech=22.21s
+verdict        PASS
+
+exit=0

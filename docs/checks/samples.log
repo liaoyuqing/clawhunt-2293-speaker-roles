@@ -1,0 +1,7 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/make_samples.py
+# regenerate the two fictional samples and their reference RTTMs
+
+two_speaker  turns=12 duration=37.85s ref=two_speaker.ref.rttm
+three_speaker turns=15 duration=43.50s ref=three_speaker.ref.rttm
+
+exit=0
