@@ -1,10 +1,8 @@
-$ build a copy of the pushed repository from its tarball, then run everything
-# no local state carried over: 60 files extracted, no .git, no .venv
+# Commands run in a copy of this repository rebuilt from its GitHub tarball, so
+# no local state (no .git, no .venv, no cache) could influence the result.
 
 clean dir: E:\AI接单\Clawhunt\delivery\work\2293\clean
 source:    https://codeload.github.com/liaoyuqing/clawhunt-2293-speaker-roles/tar.gz/refs/heads/main
-tree:      d4304ad (60 files). This log file is part of that tree; the wording
-           below was refreshed afterwards without touching code or test input.
 
 $ python -m pytest -q
 95 passed, 1 warning in 13.18s
